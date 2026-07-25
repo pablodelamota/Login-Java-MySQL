@@ -8,8 +8,14 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
+/*
+ Esta clase se encarga de realizar las operaciones
+ relacionadas con los usuarios en la base de datos.
+ */
 public class UsuarioDAO {
-
+/*
+  Registra un nuevo usuario en la tabla usuarios.
+*/
     public boolean registrar(Usuario usuario) {
 
         String sql = """
@@ -22,7 +28,7 @@ public class UsuarioDAO {
                 Connection conexion = Conexion.conectar();
                 PreparedStatement sentencia = conexion.prepareStatement(sql)
         ) {
-
+               // Se colocan los datos del usuario en la consulta.
             sentencia.setString(1, usuario.getUsuario());
             sentencia.setString(2, usuario.getNombre());
             sentencia.setString(3, usuario.getApellido());
@@ -30,6 +36,7 @@ public class UsuarioDAO {
             sentencia.setString(5, usuario.getCorreo());
             sentencia.setString(6, usuario.getContrasena());
 
+             // Retorna true si el usuario fue registrado correctamente.
             return sentencia.executeUpdate() > 0;
 
         } catch (SQLException e) {
@@ -37,7 +44,12 @@ public class UsuarioDAO {
             return false;
         }
     }
+    
 
+    /*
+     Busca un usuario usando su nombre de usuario
+      y contraseña para permitir el inicio de sesión.
+     */
     public Usuario iniciarSesion(String nombreUsuario, String contrasena) {
 
         String sql = """
@@ -55,7 +67,8 @@ public class UsuarioDAO {
             sentencia.setString(2, contrasena);
 
             try (ResultSet resultado = sentencia.executeQuery()) {
-
+                
+                 // Si encuentra un usuario, guarda sus datos en un objeto.
                 if (resultado.next()) {
 
                     Usuario usuario = new Usuario();
@@ -75,10 +88,15 @@ public class UsuarioDAO {
         } catch (SQLException e) {
             System.out.println("Error al iniciar sesión: " + e.getMessage());
         }
-
+  
+            // Retorna null si el usuario no fue encontrado.
         return null;
     }
 
+      /*
+     Actualiza los datos de un usuario existente
+      utilizando su identificador.
+     */
     public boolean actualizar(Usuario usuario) {
 
         String sql = """
@@ -105,6 +123,7 @@ public class UsuarioDAO {
             sentencia.setString(6, usuario.getContrasena());
             sentencia.setInt(7, usuario.getId());
 
+            // Retorna true si los datos fueron modificados.
             return sentencia.executeUpdate() > 0;
 
         } catch (SQLException e) {
@@ -112,7 +131,11 @@ public class UsuarioDAO {
             return false;
         }
     }
-
+ 
+    /*
+     Elimina un usuario de la base de datos
+      usando su identificador.
+     */
     public boolean eliminar(int id) {
 
         String sql = "DELETE FROM usuarios WHERE id = ?";
@@ -123,7 +146,8 @@ public class UsuarioDAO {
         ) {
 
             sentencia.setInt(1, id);
-
+         
+            // Retorna true si el usuario fue eliminado.
             return sentencia.executeUpdate() > 0;
 
         } catch (SQLException e) {
@@ -131,6 +155,10 @@ public class UsuarioDAO {
             return false;
         }
     }
+    /*
+     Obtiene todos los usuarios registrados
+     para mostrarlos en la tabla principal.
+     */
     public java.util.List<Usuario> listarUsuarios() {
 
     java.util.List<Usuario> usuarios = new java.util.ArrayList<>();
@@ -142,7 +170,8 @@ public class UsuarioDAO {
         PreparedStatement sentencia = conexion.prepareStatement(sql);
         ResultSet resultado = sentencia.executeQuery()
     ) {
-
+       
+          // Recorre todos los registros encontrados.
         while (resultado.next()) {
 
             Usuario usuario = new Usuario();

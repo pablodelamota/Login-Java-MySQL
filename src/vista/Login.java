@@ -6,6 +6,11 @@ import modelo.Usuario;
 import javax.swing.*;
 import java.awt.*;
 
+/*
+ Esta clase muestra la ventana de inicio de sesión.
+ Desde aquí el usuario puede ingresar al sistema
+  o acceder al formulario de registro.
+ */
 public class Login extends JFrame {
 
     private JTextField txtUsuario;
@@ -22,9 +27,14 @@ public class Login extends JFrame {
         setLocationRelativeTo(null);
         setResizable(false);
 
+        // Se crea la interfaz de la ventana.
         crearInterfaz();
     }
 
+    /*
+     Construye todos los componentes gráficos
+      de la ventana de inicio de sesión.
+     */
     private void crearInterfaz() {
 
         JPanel panelPrincipal = new JPanel(new BorderLayout(15, 15));
@@ -40,10 +50,7 @@ public class Login extends JFrame {
 
         titulo.setFont(new Font("Arial", Font.BOLD, 24));
 
-        // ==========================
-        // FORMULARIO
-        // ==========================
-
+        // Panel donde se colocan los campos del formulario.
         JPanel panelFormulario = new JPanel(new GridBagLayout());
 
         GridBagConstraints gbc = new GridBagConstraints();
@@ -51,6 +58,7 @@ public class Login extends JFrame {
         gbc.insets = new Insets(10, 10, 10, 10);
         gbc.anchor = GridBagConstraints.WEST;
 
+         // Campos donde el usuario escribe sus datos.
         txtUsuario = new JTextField(15);
         txtContrasena = new JPasswordField(15);
 
@@ -70,9 +78,7 @@ public class Login extends JFrame {
         gbc.gridx = 1;
         panelFormulario.add(txtContrasena, gbc);
 
-        // ==========================
-        // BOTONES
-        // ==========================
+          // Panel que contiene los botones principales.
 
         JPanel panelBotones = new JPanel();
 
@@ -88,8 +94,10 @@ public class Login extends JFrame {
 
         add(panelPrincipal);
 
+       // Acción para iniciar sesión
         btnIngresar.addActionListener(e -> iniciarSesion());
 
+         // Abre la ventana de registro.
         btnRegistrar.addActionListener(e -> {
 
             new Registro().setVisible(true);
@@ -97,6 +105,10 @@ public class Login extends JFrame {
 
         });
     }
+     /*
+      Verifica que los datos ingresados sean correctos
+      antes de permitir el acceso al sistema.
+     */
 
     private void iniciarSesion() {
 
@@ -105,6 +117,7 @@ public class Login extends JFrame {
         String contrasena =
                 new String(txtContrasena.getPassword());
 
+         // Comprueba que ambos campos hayan sido completados.
         if (usuario.isEmpty() || contrasena.isEmpty()) {
 
             JOptionPane.showMessageDialog(
@@ -119,6 +132,7 @@ public class Login extends JFrame {
             return;
         }
 
+         // Consulta la base de datos para validar el usuario.
         UsuarioDAO usuarioDAO = new UsuarioDAO();
 
         Usuario usuarioEncontrado =
@@ -127,6 +141,7 @@ public class Login extends JFrame {
                         contrasena
                 );
 
+                 // Si el usuario existe, abre el panel principal.
         if (usuarioEncontrado != null) {
 
             JOptionPane.showMessageDialog(
@@ -143,6 +158,7 @@ public class Login extends JFrame {
 
         } else {
 
+            // Muestra un mensaje cuando las credenciales son incorrectas.
             JOptionPane.showMessageDialog(
 
                     this,

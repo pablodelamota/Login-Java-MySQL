@@ -4,6 +4,10 @@ import modelo.Usuario;
 import javax.swing.*;
 import java.awt.*;
 
+/*
+ Esta clase permite registrar nuevos usuarios
+ para que puedan acceder al sistema.
+ */
 public class Registro extends JFrame {
     private JTextField txtUsuario;
     private JTextField txtNombre;
@@ -23,9 +27,15 @@ public class Registro extends JFrame {
         setLocationRelativeTo(null);
         setResizable(false);
 
+        // Se crea la interfaz gráfica.
         crearInterfaz();
     }
 
+
+    /*
+     Construye todos los componentes de la ventana
+      de registro.
+     */
     private void crearInterfaz(){
         JPanel panelPrincipal = new JPanel();
         panelPrincipal.setLayout(new BorderLayout(10,10));
@@ -36,7 +46,8 @@ public class Registro extends JFrame {
         SwingConstants.CENTER
     );
     Titulo.setFont(new Font("Arial", Font.BOLD, 20));
-    
+
+     // Panel donde se colocan los campos del formulario.
     JPanel panelFormulario = new JPanel();
     panelFormulario.setLayout(new GridLayout(7, 2, 10, 15));
 
@@ -66,9 +77,10 @@ public class Registro extends JFrame {
     panelFormulario.add(new JLabel("Contraseña:"));
     panelFormulario.add(txtContrasena);
 
-    panelFormulario.add(new JLabel("Confirmar contraseña"));
+    panelFormulario.add(new JLabel("Confirmar contraseña:"));
     panelFormulario.add(txtConfirmarContrasena);
 
+    // Panel donde estarán los botones.
     JPanel panelBotones = new JPanel();
 
     btnRegistrar = new JButton("Registrar");
@@ -84,8 +96,10 @@ public class Registro extends JFrame {
 
     add(panelPrincipal);
 
+     // Ejecuta el proceso de registro.
     btnRegistrar.addActionListener(e -> registrarUsuario());
 
+        // Regresa a la ventana de inicio de sesión.
     btnVolver.addActionListener(e -> {
         Login login = new Login();
         login.setVisible(true);
@@ -94,6 +108,10 @@ public class Registro extends JFrame {
     });
 }
 
+ /*
+      Obtiene los datos del formulario, verifica que
+      estén completos y registra el nuevo usuario.
+     */
 private void registrarUsuario(){
 
     String usuario = txtUsuario.getText().trim();
@@ -104,6 +122,8 @@ private void registrarUsuario(){
     String contrasena = new String(txtContrasena.getPassword());
     String confirmarContrasena =
         new String(txtConfirmarContrasena.getPassword());
+
+    // Verifica que todos los campos obligatorios estén completos.
     if (usuario.isEmpty()) {
     mostrarCampoFaltante("Nombre de usuario");
     return;
@@ -138,7 +158,19 @@ if (confirmarContrasena.isEmpty()) {
     mostrarCampoFaltante("Confirmar contraseña");
     return;
 }
+// Verifica que las dos contraseñas sean iguales.
+if (!contrasena.equals(confirmarContrasena)) {
 
+    JOptionPane.showMessageDialog(
+        this,
+        "Las contraseñas no coinciden.",
+        "Error",
+        JOptionPane.ERROR_MESSAGE
+    );
+
+    return;
+}
+       // Se crea el objeto con la información ingresada.
     Usuario nuevoUsuario = new Usuario(
         
         usuario,
@@ -149,6 +181,7 @@ if (confirmarContrasena.isEmpty()) {
         contrasena
     );
 
+        // Se envían los datos a la base de datos.
     UsuarioDAO usuarioDAO = new UsuarioDAO();
 
     if (usuarioDAO.registrar(nuevoUsuario)) {
@@ -163,13 +196,18 @@ if (confirmarContrasena.isEmpty()) {
         JOptionPane.showMessageDialog(
 
             this,
-            "no se pudo registrar el usuario.\n"
-            + "Puede que el nombre de usuario no exista",
+            "No se pudo registrar el usuario.\n"
+            + "Puede que el nombre de usuario ya exista.",
             "Error al registrar",
             JOptionPane.ERROR_MESSAGE
         );
     }
   }
+
+    /*
+     Muestra un mensaje indicando qué campo
+      obligatorio falta por completar.
+     */
   private void mostrarCampoFaltante(String campo) {
 
     JOptionPane.showMessageDialog(
