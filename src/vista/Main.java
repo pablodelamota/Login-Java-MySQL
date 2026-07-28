@@ -1,4 +1,4 @@
-import vista.Login;
+package vista;
 
 import javax.swing.SwingUtilities;
 
